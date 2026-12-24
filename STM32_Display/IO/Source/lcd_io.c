@@ -119,6 +119,16 @@ void LCD_IO_Reset()
 	RST_HIGH(); HAL_Delay(150);
 }
 
+void LCD_IO_Reset_Pin(bool high)
+{
+	if (high)
+	{
+		RST_HIGH();
+	} else {
+		RST_LOW();
+	}
+}
+
 void LCD_IO_Write_Command(uint8_t cmd)
 {
 	CS_LOW();

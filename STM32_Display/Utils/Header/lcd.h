@@ -24,6 +24,7 @@
 #define CULOARE_ALB 0xFFFF
 #define CULOARE_ROSU 0xF800
 #define CULOARE_VERDE 0x07E0
+#define CULOARE_BLEU 0x008A
 #define CULOARE_ALBASTRU 0x001F
 #define CULOARE_GRI 0x2104
 #define CULOARE_GALBEN 0xFFE0
@@ -47,6 +48,9 @@
 #define MEMORY_ACCESS_PORTRAIT_BGR 0x48
 
 void LCD_Init();
+void LCD_Init_Start();
+bool LCD_Init_Done();
+void LCD_Init_Run();
 bool LCD_Set_Window(uint16_t xStart, uint16_t yStart, uint16_t xFinish, uint16_t yFinish);
 void LCD_Write_Pixels(const uint16_t *pixels, uint32_t nrOfPixels);
 void LCD_Fill_Rect(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint16_t color);

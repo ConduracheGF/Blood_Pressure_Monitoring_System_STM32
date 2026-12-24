@@ -49,23 +49,11 @@ static void Enter_Menu()
 static void Enter_Results()
 {
 	SystemData_t *_data = System_Get_State();
-	ScreenRisk_t _risk = SCREEN_RISK_NORMAL;
-
-	if (_data->finalResults.tensiune.type == HYPER)
-	{
-		_risk = SCREEN_RISK_HYPER;
-	}
-	else if (_data->finalResults.tensiune.type == HYPO)
-	{
-		_risk = SCREEN_RISK_HYPO;
-	}
 
 	Screen_Results_Draw(
 			_data->finalResults.sys,
 			_data->finalResults.dia,
-			_data->finalResults.bpm,
-			_data->finalResults.tensiune.riskPercent,
-			_risk
+			_data->finalResults.bpm
 	);
 	Touch_Flush();
 	displayState = DISPLAY_RESULTS;
@@ -78,6 +66,7 @@ static void Enter_Measure()
 
 	Screen_Measure_Begin();
 	lastProgress = 255;
+	Touch_Flush();
 	displayState = DISPLAY_MEASURE;
 }
 
@@ -100,12 +89,9 @@ static void Update_Measure()
 
 void Display_Init()
 {
-	LCD_Init();
-	FS_Mount();
-
 	LCD_Lock();
-	Enter_Logo();
-	LCD_Unlock();
+	LCD_Init_Start();
+	displayState = DISPLAY_BOOT;
 }
 
 void Display_Run()
@@ -124,6 +110,16 @@ void Display_Run()
 		flagFor1ms = false;
 		switch (displayState)
 		{
+			case DISPLAY_BOOT:
+				LCD_Init_Run();
+				if (LCD_Init_Done())
+				{
+					FS_Mount();
+					Enter_Logo();
+					LCD_Unlock();
+					displayTimerMS = 0;
+				}
+				break;
 			case DISPLAY_LOGO:
 				displayTimerMS++;
 				if (displayTimerMS >= DISPLAY_LOGO_TIME_MS)
@@ -153,9 +149,20 @@ void Display_Run()
 				}
 				break;
 			case DISPLAY_MEASURE:
-				LCD_Lock();
-				Update_Measure();
-				LCD_Unlock();
+				if (Screen_Stop_Pressed())
+				{
+					Acquisition_Stop();
+					LCD_Lock();
+					Enter_Start();
+					LCD_Unlock();
+					break;
+				}
+				if (touchState == TOUCH_STATE_IDLE)
+				{
+					LCD_Lock();
+					Update_Measure();
+					LCD_Unlock();
+				}
 				break;
 			case DISPLAY_RESULTS:
 				if (Screen_Back_Pressed())

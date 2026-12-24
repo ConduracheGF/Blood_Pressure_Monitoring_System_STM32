@@ -44,7 +44,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define TOUCH_THRESHOLD 100
+
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -56,6 +56,8 @@
 ADC_HandleTypeDef hadc1;
 
 SPI_HandleTypeDef hspi1;
+
+TIM_HandleTypeDef htim2;
 
 UART_HandleTypeDef huart2;
 
@@ -69,9 +71,9 @@ static void MX_GPIO_Init(void);
 static void MX_SPI1_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_ADC1_Init(void);
+static void MX_TIM2_Init(void);
 /* USER CODE BEGIN PFP */
-static void Wait_Touch(uint16_t *x, uint16_t *y);
-static void Wait_Release();
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -112,8 +114,9 @@ int main(void)
   MX_USART2_UART_Init();
   MX_FATFS_Init();
   MX_ADC1_Init();
+  MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-
+  SYS_IO_Init();
   APP_Init();
 
   /* USER CODE END 2 */
@@ -267,6 +270,51 @@ static void MX_SPI1_Init(void)
 }
 
 /**
+  * @brief TIM2 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_TIM2_Init(void)
+{
+
+  /* USER CODE BEGIN TIM2_Init 0 */
+
+  /* USER CODE END TIM2_Init 0 */
+
+  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+
+  /* USER CODE BEGIN TIM2_Init 1 */
+
+  /* USER CODE END TIM2_Init 1 */
+  htim2.Instance = TIM2;
+  htim2.Init.Prescaler = 99;
+  htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim2.Init.Period = 999;
+  htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  if (HAL_TIM_Base_Init(&htim2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
+  if (HAL_TIM_ConfigClockSource(&htim2, &sClockSourceConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM2_Init 2 */
+
+  /* USER CODE END TIM2_Init 2 */
+
+}
+
+/**
   * @brief USART2 Initialization Function
   * @param None
   * @retval None
@@ -373,46 +421,7 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-// Asteapta o apasare si intoarce media citirilor X si Y
-static void Wait_Touch(uint16_t *x, uint16_t *y)
-{
-	uint32_t _sum_x = 0;
-	uint32_t _sum_y = 0;
-	uint8_t _samples = 0;
 
-	while (_samples == 0)
-	{
-		while (Touch_IO_Read_Pressure() < TOUCH_THRESHOLD)
-		{
-			SYS_IO_Delay_MS(10);
-		}
-		SYS_IO_Delay_MS(100);		// apasarea se stabilizeaza
-
-		for (uint8_t index = 0; index < 8; index++)
-		{
-			if (Touch_IO_Read_Pressure() >= TOUCH_THRESHOLD)
-			{
-				_sum_x += Touch_IO_Read_X();
-				_sum_y += Touch_IO_Read_Y();
-				_samples++;
-			}
-			SYS_IO_Delay_MS(5);
-		}
-	}
-
-	*x = _sum_x / _samples;
-	*y = _sum_y / _samples;
-}
-
-// Asteapta sa se ridice degetul
-static void Wait_Release()
-{
-	while (Touch_IO_Read_Pressure() >= TOUCH_THRESHOLD)
-	{
-		SYS_IO_Delay_MS(10);
-	}
-	SYS_IO_Delay_MS(200);		// anti-tresarire
-}
 /* USER CODE END 4 */
 
 /**

@@ -11,19 +11,13 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-typedef enum {
-	SCREEN_RISK_NORMAL,
-	SCREEN_RISK_HYPER,
-	SCREEN_RISK_HYPO
-} ScreenRisk_t;
-
 // Ecrane din poze
 void Screen_Logo_Draw();
 void Screen_Project_Draw();
 void Screen_Start_Draw();
 void Screen_Menu_Draw();
 void Screen_Measure_Draw();
-void Screen_Results_Draw(uint16_t sys, uint16_t dia, uint16_t bpm, uint8_t riskPercent, ScreenRisk_t risk);
+void Screen_Results_Draw(uint16_t sys, uint16_t dia, uint16_t bpm);
 
 // Masurare cu bara colorata si presiunea din manseta
 void Screen_Measure_Begin();
@@ -31,6 +25,7 @@ void Screen_Measure_Update(uint8_t progressPercent, uint16_t pressure);
 
 // Zonele de atingere
 bool Screen_Start_Pressed();
+bool Screen_Stop_Pressed();
 bool Screen_Restart_Pressed();
 bool Screen_Back_Pressed();
 bool Screen_View_Pressed();

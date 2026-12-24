@@ -22,6 +22,7 @@ typedef enum {
 
 void Acquisition_Init();
 void Acquisition_Start();
+void Acquisition_Stop();
 void Acquisition_Run();
 AcquisitionState_t Acquisition_Get_State();
 

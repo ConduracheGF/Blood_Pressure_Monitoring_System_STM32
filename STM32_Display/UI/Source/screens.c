@@ -16,9 +16,7 @@
 #include "Utils/Header/lcd.h"
 #include "IO/Header/sys_io.h"
 
-#define BAR_BORDER 2
-#define BAR_CHUNK 4
-#define PRESSURE_TEXT_SCALE 3
+#define PRESSURE_TEXT_SCALE 4
 
 #if UI_DEBUG_ZONE
 #define DEBUG_ZONE(zone) GFX_Draw_Border((zone)->x, (zone)->y, (zone)->width, (zone)->height, 2, CULOARE_ROSU)
@@ -28,12 +26,12 @@
 
 static const Rect_t zoneStart = LAYOUT_ZONE_START;
 static const Rect_t zoneBack = LAYOUT_ZONE_BACK;
+static const Rect_t zoneStop = LAYOUT_ZONE_STOP;
 static const Rect_t zoneRestart = LAYOUT_ZONE_RESTART;
 static const Rect_t zoneView = LAYOUT_ZONE_VIEW;
-static const Rect_t barArea = LAYOUT_BAR;
 static const Rect_t pressureField = LAYOUT_PRESSURE_FIELD;
 
-static uint16_t barFilledWidth = 0;
+static uint16_t heartFilledRows = 0;
 
 static void Draw_Image(const char *name)
 {
@@ -52,17 +50,58 @@ static void Draw_Image(const char *name)
 	GFX_Draw_Text(5, LCD_HEIGHT - 20, _time, CULOARE_ALB, CULOARE_NEGRU, 2);	// TEMPORAR
 }
 
-static uint16_t Bar_Color(uint16_t positionPercent)
+/*
+ * Verifica daca punctul scalat (nx, ny) unde 10 = 1.0 este in interiorul inimii
+ * Ecuatia: (x^2 + y^2 - 1)^3 - x^2 * y^3 <= 0
+ */
+static bool Heart_Inside(int32_t nx, int32_t ny)
 {
-	if (positionPercent < 50)
+	int32_t _x2 = nx * nx;
+	int32_t _y2 = ny * ny;
+	int32_t _a = _x2 + _y2 - 100;
+	int32_t _a3 = _a * _a * _a;
+	int32_t _produs = _x2 * _y2 * ny * 10;
+	return (_a3 - _produs) <= 0;
+}
+
+static void Heart_Draw_Row(uint16_t y)
+{
+	int32_t _height = (int32_t)(LAYOUT_HEART_BOTTOM_Y - LAYOUT_HEART_TOP_Y);
+	int32_t _ny = 12 - (23 * (int32_t)(y - LAYOUT_HEART_TOP_Y)) / _height;
+
+	int16_t _startOffset = -1;
+	int16_t _endOffset = -1;
+
+	for (uint16_t dx = 0; dx <= LAYOUT_HEART_HALF_W; dx++)
 	{
-		return CULOARE_VERDE;
+		int32_t _nx = (12 * (int32_t)dx) / (int32_t)LAYOUT_HEART_HALF_W;
+
+		if (Heart_Inside(_nx, _ny))
+		{
+			if (_startOffset < 0)
+			{
+				_startOffset = (int16_t)dx;
+			}
+			_endOffset = (int16_t)dx;
+		} else if (_startOffset >= 0)
+		{
+			break;
+		}
 	}
-	if (positionPercent < 80)
+
+	if (_startOffset >= 0)
 	{
-		return UI_COLOR_YELLOW;
+		uint16_t _width = (uint16_t)(_endOffset - _startOffset + 1);
+
+		// Jumatate dreapta
+		LCD_Fill_Rect(LAYOUT_HEART_CENTER_X + _startOffset, y, _width, 1, CULOARE_ROSU);
+
+		// Jumatate stanga prin oglindire
+		if (_endOffset > 0)
+		{
+			LCD_Fill_Rect(LAYOUT_HEART_CENTER_X - _endOffset, y, _width, 1, CULOARE_ROSU);
+		}
 	}
-	return CULOARE_ROSU;
 }
 
 static bool Zone_Pressed(const Rect_t *zone)
@@ -97,7 +136,7 @@ void Screen_Menu_Draw()
 void Screen_Measure_Draw()
 {
 	Draw_Image(IMAGE_MEASURE);
-	DEBUG_ZONE(&barArea);
+	DEBUG_ZONE(&zoneStop);
 }
 
 static bool compareThreshold(uint16_t prag)
@@ -105,19 +144,9 @@ static bool compareThreshold(uint16_t prag)
 	return (prag > 100) ? true : false;
 }
 
-void Screen_Results_Draw(uint16_t sys, uint16_t dia, uint16_t bpm, uint8_t riskPercent, ScreenRisk_t risk)
+void Screen_Results_Draw(uint16_t sys, uint16_t dia, uint16_t bpm)
 {
 	char _text[24];
-	const char *_riskTitle = "-";
-
-	if (risk == SCREEN_RISK_HYPER)
-	{
-		_riskTitle = "H";
-	}
-	else if (risk == SCREEN_RISK_HYPO)
-	{
-		_riskTitle = "h";
-	}
 
 	Draw_Image(IMAGE_RESULTS);
 
@@ -144,49 +173,34 @@ void Screen_Results_Draw(uint16_t sys, uint16_t dia, uint16_t bpm, uint8_t riskP
 		GFX_Draw_Text_Overlay(LAYOUT_RESULT_BPM_X, LAYOUT_RESULT_BPM_Y, _text, UI_COLOR_OVERLAY, LAYOUT_RESULT_SCALE);
 	}
 
-	snprintf(_text, sizeof(_text), "%u%%", riskPercent);
-	if (compareThreshold(riskPercent))
-	{
-		GFX_Draw_Text_Overlay(LAYOUT_RESULT_RISK_X100, LAYOUT_RESULT_RISK_Y, _text, UI_COLOR_OVERLAY, LAYOUT_RESULT_SCALE);
-	} else {
-		GFX_Draw_Text_Overlay(LAYOUT_RESULT_RISK_X, LAYOUT_RESULT_RISK_Y, _text, UI_COLOR_OVERLAY, LAYOUT_RESULT_SCALE);
-	}
-
 	DEBUG_ZONE(&zoneBack);
 }
 
 void Screen_Measure_Begin()
 {
-	GFX_Draw_Border(barArea.x, barArea.y, barArea.width, barArea.height, BAR_BORDER, UI_COLOR_TEXT);
-	LCD_Fill_Rect(barArea.x + BAR_BORDER, barArea.y + BAR_BORDER, barArea.width - 2 * BAR_BORDER, barArea.height - 2 * BAR_BORDER, UI_COLOR_BAR_EMPTY);
-	LCD_Fill_Rect(pressureField.x, pressureField.y, pressureField.width, pressureField.height, UI_COLOR_FIELD);
-	barFilledWidth = 0;
+	heartFilledRows = 0;
 }
 
 void Screen_Measure_Update(uint8_t progressPercent, uint16_t pressure)
 {
 	char _text[16];
-	uint16_t _innerWidth = barArea.width - 2 * BAR_BORDER;
-	uint16_t _newWidth = (uint32_t)progressPercent * _innerWidth / 100;
+	uint16_t _totalRows = LAYOUT_HEART_BOTTOM_Y - LAYOUT_HEART_TOP_Y;
+	uint16_t _newRows = (uint32_t)progressPercent * _totalRows / 100;
 
-	for (uint16_t offset = barFilledWidth; offset < _newWidth; offset += BAR_CHUNK)
+	for (uint16_t _row = heartFilledRows; _row < _newRows; _row++)
 	{
-		uint16_t _width = _newWidth - offset;
-		if (_width > BAR_CHUNK)
-		{
-			_width = BAR_CHUNK;
-		}
-		LCD_Fill_Rect(barArea.x + BAR_BORDER + offset, barArea.y + BAR_BORDER, _width,
-				barArea.height - 2 * BAR_BORDER, Bar_Color(offset * 100 / _innerWidth));
+		uint16_t _y = LAYOUT_HEART_BOTTOM_Y - _row;
+		Heart_Draw_Row(_y);
 	}
-	if (_newWidth > barFilledWidth)
+	if (_newRows > heartFilledRows)
 	{
-		barFilledWidth = _newWidth;
+		heartFilledRows = _newRows;
 	}
 
-	snprintf(_text, sizeof(_text), "%3u MMGH", pressure);
-	uint16_t _textY = pressureField.y + (pressureField.height - GFX_Text_Height(PRESSURE_TEXT_SCALE)) / 2;
-	Widget_Draw_Text_Centered(&pressureField, _textY, _text, UI_COLOR_TEXT, UI_COLOR_FIELD, PRESSURE_TEXT_SCALE);
+	snprintf(_text, sizeof(_text), "%3u", pressure);
+	uint16_t _textY = pressureField.y + (pressureField.height - GFX_Text_Height(LAYOUT_RESULT_SCALE)) / 2;
+	LCD_Fill_Rect(pressureField.x, pressureField.y, pressureField.width, pressureField.height, UI_COLOR_FIELD);
+	Widget_Draw_Text_Centered(&pressureField, _textY, _text, UI_COLOR_OVERLAY, LAYOUT_RESULT_SCALE);
 }
 
 static bool Button_Pressed(const Button_t *button)
@@ -203,6 +217,11 @@ bool Screen_Start_Pressed()
 bool Screen_Back_Pressed()
 {
 	return Zone_Pressed(&zoneBack);
+}
+
+bool Screen_Stop_Pressed()
+{
+	return Zone_Pressed(&zoneStop);
 }
 
 bool Screen_Restart_Pressed()

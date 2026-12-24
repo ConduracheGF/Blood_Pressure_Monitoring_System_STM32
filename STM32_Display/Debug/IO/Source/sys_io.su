@@ -1,3 +1,5 @@
-../IO/Source/sys_io.c:15:6:HAL_SYSTICK_Callback	0	static
-../IO/Source/sys_io.c:33:10:SYS_IO_Millis	0	static
-../IO/Source/sys_io.c:38:6:SYS_IO_Delay_MS	0	static
+../IO/Source/sys_io.c:19:6:SYS_IO_Init	0	static
+../IO/Source/sys_io.c:24:6:HAL_TIM_PeriodElapsedCallback	4	static
+../IO/Source/sys_io.c:48:10:SYS_IO_Millis	0	static
+../IO/Source/sys_io.c:53:6:SYS_IO_Timer_Start	0	static
+../IO/Source/sys_io.c:59:6:SYS_IO_Timer_Expired	0	static

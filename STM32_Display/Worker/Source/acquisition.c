@@ -9,6 +9,7 @@
 #include "IO/Header/sys_io.h"
 
 static AcquisitionState_t acqState = ACQ_STATE_IDLE;
+static uint32_t acqStartMS = 0;
 static uint32_t acqTimerMS = 0;
 static Vitals_t calculatedVitals;
 
@@ -23,10 +24,23 @@ void Acquisition_Start()
 	SystemData_t *_sysData = System_Get_State();
 	Vitals_Seed(SYS_IO_Millis());
 	acqState = ACQ_STATE_INFLATING;
+	acqStartMS = SYS_IO_Millis();
 	acqTimerMS = 0;
 
 	_sysData->resultsReady = false;
 	_sysData->isMeasuring = true;
+}
+
+void Acquisition_Stop()
+{
+	SystemData_t *_sysData = System_Get_State();
+	acqState = ACQ_STATE_IDLE;
+	acqTimerMS = 0;
+
+	_sysData->isMeasuring = false;
+	_sysData->resultsReady = false;
+	_sysData->cuffPressure = 0;
+	_sysData->progressPercent = 0;
 }
 
 void Acquisition_Run()
@@ -41,7 +55,7 @@ void Acquisition_Run()
 			break;
 		case ACQ_STATE_INFLATING:
 			_sysData->isMeasuring = true;
-			acqTimerMS++;
+			acqTimerMS = SYS_IO_Millis() - acqStartMS;
 
 			if (acqTimerMS <= 4000)
 			{
@@ -52,7 +66,7 @@ void Acquisition_Run()
 			}
 			break;
 		case ACQ_STATE_MEASURING:
-			acqTimerMS++;
+			acqTimerMS = SYS_IO_Millis() - acqStartMS;
 
 			if (acqTimerMS <= 10000)
 			{
