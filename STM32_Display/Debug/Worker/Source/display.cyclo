@@ -1,2 +1,2 @@
-../Worker/Source/display.c:90:6:Display_Init	1
-../Worker/Source/display.c:97:6:Display_Run	23
+../Worker/Source/display.c:86:6:Display_Init	1
+../Worker/Source/display.c:93:6:Display_Run	29

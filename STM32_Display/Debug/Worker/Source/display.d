@@ -34,6 +34,7 @@ Worker/Source/display.o: ../Worker/Source/display.c \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h \
  C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Worker/Header/vitals.h \
  C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/UI/Header/screens.h \
+ C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Gfx/Header/bmp.h \
  C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Utils/Header/cardFS.h \
  C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Utils/Header/lcd.h \
  C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Utils/Header/touchscreen.h \
@@ -76,6 +77,7 @@ C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Worker/Header/display
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h:
 C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Worker/Header/vitals.h:
 C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/UI/Header/screens.h:
+C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Gfx/Header/bmp.h:
 C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Utils/Header/cardFS.h:
 C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Utils/Header/lcd.h:
 C:/Users/Condurache\ Gabriel/Desktop/LICENTA/STM32_Display/Utils/Header/touchscreen.h:
