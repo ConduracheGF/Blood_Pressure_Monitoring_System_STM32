@@ -11,6 +11,9 @@
 
 #define SPI_TIMEOUT_MS 100
 
+#define SPI_TX_READY() (SPI1->SR & SPI_SR_TXE)
+#define SPI_RX_READY() (SPI1->SR & SPI_SR_RXNE)
+
 extern SPI_HandleTypeDef hspi1;
 
 void SD_IO_Init()
@@ -44,8 +47,34 @@ uint8_t SD_IO_Transfer_Byte(uint8_t byte)
  * */
 void SD_IO_Receive_Bytes(uint8_t *buffer, uint16_t length)
 {
-	memset(buffer, 0xFF, length);
-	HAL_SPI_TransmitReceive(&hspi1, buffer, buffer, length, SPI_TIMEOUT_MS);
+	if (length == 0) {
+		return;
+	}
+
+	// Activare periferic
+	if (!(SPI1->CR1 & SPI_CR1_SPE))
+	{
+		SPI1->CR1 |= SPI_CR1_SPE;
+	}
+
+	// Golim bufferul la gunoi
+	if (SPI_RX_READY())
+	{
+		(void)SPI1->DR;
+	}
+
+	volatile uint8_t *spi_dr = (volatile uint8_t *)&SPI1->DR;
+
+	for (uint16_t i = 0; i < length; i++)
+	{
+		// Trimitem 0xFF pentru a genera semnalul de ceas (CLK)
+		while (!SPI_TX_READY());
+		*spi_dr = 0xFF;
+
+		// Asteptam raspunsul si il salvam in buffer
+		while (!SPI_RX_READY());
+		buffer[i] = *spi_dr;
+	}
 }
 
 /*

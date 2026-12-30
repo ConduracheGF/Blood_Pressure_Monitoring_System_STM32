@@ -1,6 +1,6 @@
-../IO/Source/cardSD_io.c:16:6:SD_IO_Init	0	static
-../IO/Source/cardSD_io.c:21:6:SD_IO_Select	0	static
-../IO/Source/cardSD_io.c:26:6:SD_IO_Deselect	0	static
-../IO/Source/cardSD_io.c:32:9:SD_IO_Transfer_Byte	32	static
-../IO/Source/cardSD_io.c:45:6:SD_IO_Receive_Bytes	24	static
-../IO/Source/cardSD_io.c:56:6:SD_IO_Set_Speed	8	static
+../IO/Source/cardSD_io.c:19:6:SD_IO_Init	0	static
+../IO/Source/cardSD_io.c:24:6:SD_IO_Select	0	static
+../IO/Source/cardSD_io.c:29:6:SD_IO_Deselect	0	static
+../IO/Source/cardSD_io.c:35:9:SD_IO_Transfer_Byte	32	static
+../IO/Source/cardSD_io.c:48:6:SD_IO_Receive_Bytes	0	static
+../IO/Source/cardSD_io.c:85:6:SD_IO_Set_Speed	8	static
