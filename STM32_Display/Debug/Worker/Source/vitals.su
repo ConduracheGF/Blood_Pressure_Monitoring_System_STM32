@@ -1,5 +1,3 @@
-../Worker/Source/vitals.c:19:6:Vitals_Seed	0	static
-../Worker/Source/vitals.c:24:6:Vitals_Generate	16	static
-../Worker/Source/vitals.c:36:6:Vitals_Simulation_Init	16	static
-../Worker/Source/vitals.c:47:6:Vitals_Simulation_Step	0	static
-../Worker/Source/vitals.c:66:15:System_Get_State	0	static
+../Worker/Source/vitals.c:18:6:Vitals_Seed	0	static
+../Worker/Source/vitals.c:23:6:Vitals_Generate	16	static
+../Worker/Source/vitals.c:35:15:System_Get_State	0	static

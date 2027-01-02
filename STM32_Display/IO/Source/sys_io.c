@@ -12,7 +12,6 @@ extern TIM_HandleTypeDef htim2;
 
 volatile bool flagFor1ms = false;
 volatile bool flagFor10ms = false;
-volatile bool flagFor100ms = false;
 
 static volatile uint32_t msCounter = 0;
 
@@ -24,7 +23,6 @@ void SYS_IO_Init()
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
 	static uint8_t _count10ms = 0;
-	static uint8_t _count100ms = 0;
 
 	if (htim->Instance != TIM2)
 	{
@@ -37,11 +35,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	if (++_count10ms >= 10) {
 		flagFor10ms = true;
 		_count10ms = 0;
-	}
-
-	if (++_count100ms >= 100) {
-		flagFor100ms = true;
-		_count100ms = 0;
 	}
 }
 

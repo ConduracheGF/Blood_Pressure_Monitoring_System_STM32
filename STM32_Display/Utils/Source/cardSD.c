@@ -14,8 +14,9 @@
 // Comenzi SD pentru SPI
 #define SD_CMD_GO_IDLE_STATE 0
 #define SD_CMD_SEND_IF_COND 8
-#define SD_CMD_SET_BLOCKLEN 16
+#define SD_CMD_STOP_TRANSMISSION 12
 #define SD_CMD_READ_SINGLE_BLOCK 17
+#define SD_CMD_READ_MULTIPLE_BLOCK 18
 #define SD_CMD_APP_CMD 55
 #define SD_CMD_READ_OCR 58
 #define SD_ACMD_SD_SEND_OP_COND 41
@@ -29,8 +30,6 @@
 #define SD_READ_TOKEN_TIMEOUT_MS 200
 #define SD_READY_TIMEOUT_MS 500
 
-#define SD_CMD_STOP_TRANSMISSION 12
-#define SD_CMD_READ_MULTIPLE_BLOCK 18
 
 static bool cardReady = false;
 
@@ -242,7 +241,7 @@ static void Stop_Transmission()
 }
 
 // Citire de blocuri pe 512 octeti
-SdStatus_t SD_Read_Block(uint32_t block, uint8_t *buffer)
+static SdStatus_t SD_Read_Block(uint32_t block, uint8_t *buffer)
 {
 	if (!cardReady)
 	{

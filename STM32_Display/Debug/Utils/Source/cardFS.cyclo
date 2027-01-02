@@ -1,7 +1,5 @@
-../Utils/Source/cardFS.c:23:12:FS_Mount	2
-../Utils/Source/cardFS.c:41:9:FS_List_Files	9
-../Utils/Source/cardFS.c:73:12:FS_Open	2
-../Utils/Source/cardFS.c:86:12:FS_Read	2
-../Utils/Source/cardFS.c:99:12:FS_Seek	2
-../Utils/Source/cardFS.c:110:6:FS_Close	1
-../Utils/Source/cardFS.c:115:9:FS_Get_Last_Error	1
+../Utils/Source/cardFS.c:20:12:FS_Mount	1
+../Utils/Source/cardFS.c:31:12:FS_Open	1
+../Utils/Source/cardFS.c:43:12:FS_Read	1
+../Utils/Source/cardFS.c:55:12:FS_Seek	1
+../Utils/Source/cardFS.c:65:6:FS_Close	1

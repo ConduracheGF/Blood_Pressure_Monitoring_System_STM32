@@ -16,7 +16,7 @@
 #define FONT_CELL_HEIGHT (FONT_HEIGHT + 1)
 
 #define FONT_FIRST_CHAR ' '
-#define FONT_LAST_CHAR 'h'
+#define FONT_LAST_CHAR 'Z'
 
 // Font de dimensiune 5 x 7
 extern const uint8_t font[FONT_LAST_CHAR - FONT_FIRST_CHAR + 1][FONT_WIDTH];

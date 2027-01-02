@@ -12,8 +12,8 @@
 #ifndef HEADER_LCD_H_
 #define HEADER_LCD_H_
 
-#include "stdint.h"
-#include "stdbool.h"
+#include <stdint.h>
+#include <stdbool.h>
 
 // Dimensiuni LCD
 #define LCD_WIDTH 320
@@ -23,11 +23,7 @@
 #define CULOARE_NEGRU 0x0000
 #define CULOARE_ALB 0xFFFF
 #define CULOARE_ROSU 0xF800
-#define CULOARE_VERDE 0x07E0
 #define CULOARE_BLEU 0x008A
-#define CULOARE_ALBASTRU 0x001F
-#define CULOARE_GRI 0x2104
-#define CULOARE_GALBEN 0xFFE0
 
 // comenzi driver display ILI9486
 #define CMD_SLEEP_OUT 0x11
@@ -38,7 +34,6 @@
 #define CMD_MEMORY_ACCESS 0x36
 #define CMD_PIXEL_FORMAT_16BIT 0x3A
 #define CMD_POWER_CTRL_3 0xC2
-#define CMD_VCOM_CTRL 0xC5
 #define CMD_GAMMA_POSITIVE 0xE0
 #define CMD_GAMMA_NEGATIVE 0xE1
 #define CMD_GAMMA_DIGITAL 0xE2
@@ -47,7 +42,6 @@
 #define PIXEL_FORMAT_16BIT 0x55
 #define MEMORY_ACCESS_PORTRAIT_BGR 0x48
 
-void LCD_Init();
 void LCD_Init_Start();
 bool LCD_Init_Done();
 void LCD_Init_Run();

@@ -8,10 +8,6 @@
 #ifndef HEADER_ACQUISITION_H_
 #define HEADER_ACQUISITION_H_
 
-#include <stdint.h>
-#include <stdbool.h>
-#include "Worker/Header/vitals.h"
-
 typedef enum {
 	ACQ_STATE_IDLE, // Repaus
 	ACQ_STATE_INFLATING, // Se umfla manseta si se porneste pompa
@@ -24,6 +20,5 @@ void Acquisition_Init();
 void Acquisition_Start();
 void Acquisition_Stop();
 void Acquisition_Run();
-AcquisitionState_t Acquisition_Get_State();
 
 #endif /* HEADER_ACQUISITION_H_ */

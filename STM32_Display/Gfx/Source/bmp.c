@@ -71,9 +71,6 @@ static int32_t File_Chunk_For_Step()
 
 	switch (player.transition)
 	{
-		case TRANSITION_WIPE_DOWN:
-			_visual = _step;
-			break;
 		case TRANSITION_WIPE_UP:
 			_visual = _count - 1 - _step;
 			break;
@@ -106,7 +103,7 @@ static int32_t File_Chunk_For_Step()
 	return player.bottomUp ? (_count - 1 - _visual) : _visual;
 }
 
-void BMP_Abort()
+static void BMP_Abort()
 {
 	if (player.active)
 	{
@@ -226,15 +223,4 @@ BmpStatus_t BMP_Step()
 		return BMP_NORMAL;
 	}
 	return BMP_IN_PROGRESS;
-}
-
-BmpStatus_t BMP_Draw_File(const char *name, uint16_t x, uint16_t y)
-{
-	BmpStatus_t _status = BMP_Begin(name, x, y, TRANSITION_NONE);
-
-	while (_status == BMP_IN_PROGRESS)
-	{
-		_status = BMP_Step();
-	}
-	return _status;
 }

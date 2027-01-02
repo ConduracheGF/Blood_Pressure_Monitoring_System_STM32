@@ -71,7 +71,7 @@ main-build: STM32_Display.elf secondary-outputs
 
 # Tool invocations
 STM32_Display.elf STM32_Display.map: $(OBJS) $(USER_OBJS) C:\Users\Condurache\ Gabriel\Desktop\LICENTA\STM32_Display\STM32F411RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "STM32_Display.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Condurache Gabriel\Desktop\LICENTA\STM32_Display\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32_Display.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+	arm-none-eabi-gcc -o "STM32_Display.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Condurache Gabriel\Desktop\LICENTA\STM32_Display\STM32F411RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="STM32_Display.map" -Wl,--gc-sections -static -z noexecstack --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

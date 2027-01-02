@@ -22,18 +22,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include <stdio.h>
-#include "IO/Header/lcd_io.h"
 #include "IO/Header/sys_io.h"
-#include "Utils/Header/lcd.h"
-#include "Utils/Header/cardSD.h"
-#include "Gfx/Header/gfx.h"
-#include "UI/Header/screens.h"
-#include "IO/Header/cardSD_io.h"
-#include "Utils/Header/cardFS.h"
-#include "IO/Header/touchscreen_io.h"
-#include "Gfx/Header/bmp.h"
-#include "Utils/Header/touchscreen.h"
 #include "App/Header/app.h"
 /* USER CODE END Includes */
 

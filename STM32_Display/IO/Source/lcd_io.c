@@ -20,15 +20,15 @@
  * 		RST = Reset
  * 			low = activ
 */
-#define RD_HIGH() HAL_GPIO_WritePin(LCD_RD_GPIO_Port, LCD_RD_Pin, GPIO_PIN_SET)
-#define WR_LOW() HAL_GPIO_WritePin(LCD_WR_GPIO_Port, LCD_WR_Pin, GPIO_PIN_RESET)
-#define WR_HIGH() HAL_GPIO_WritePin(LCD_WR_GPIO_Port, LCD_WR_Pin, GPIO_PIN_SET)
-#define RS_LOW() HAL_GPIO_WritePin(LCD_RS_GPIO_Port, LCD_RS_Pin, GPIO_PIN_RESET)
-#define RS_HIGH() HAL_GPIO_WritePin(LCD_RS_GPIO_Port, LCD_RS_Pin, GPIO_PIN_SET)
-#define CS_LOW() HAL_GPIO_WritePin(LCD_CS_GPIO_Port, LCD_CS_Pin, GPIO_PIN_RESET)
-#define CS_HIGH() HAL_GPIO_WritePin(LCD_CS_GPIO_Port, LCD_CS_Pin, GPIO_PIN_SET)
-#define RST_LOW() HAL_GPIO_WritePin(LCD_RST_GPIO_Port, LCD_RST_Pin, GPIO_PIN_RESET)
-#define RST_HIGH() HAL_GPIO_WritePin(LCD_RST_GPIO_Port, LCD_RST_Pin, GPIO_PIN_SET)
+#define RD_HIGH() (LCD_RD_GPIO_Port->BSRR = LCD_RD_Pin)
+#define WR_LOW() (LCD_WR_GPIO_Port->BSRR = (uint32_t)LCD_WR_Pin << 16)
+#define WR_HIGH() (LCD_WR_GPIO_Port->BSRR = LCD_WR_Pin)
+#define RS_LOW() (LCD_RS_GPIO_Port->BSRR = (uint32_t)LCD_RS_Pin << 16)
+#define RS_HIGH() (LCD_RS_GPIO_Port->BSRR = LCD_RS_Pin)
+#define CS_LOW() (LCD_CS_GPIO_Port->BSRR = (uint32_t)LCD_CS_Pin << 16)
+#define CS_HIGH() (LCD_CS_GPIO_Port->BSRR = LCD_CS_Pin)
+#define RST_LOW() (LCD_RST_GPIO_Port->BSRR = (uint32_t)LCD_RST_Pin << 16)
+#define RST_HIGH() (LCD_RST_GPIO_Port->BSRR = LCD_RST_Pin)
 
 static const uint16_t dataPins[8] = {
 	LCD_D0_Pin,
@@ -112,13 +112,6 @@ void LCD_IO_Init()
 	RST_HIGH();
 }
 
-void LCD_IO_Reset()
-{
-	RST_HIGH(); HAL_Delay(5);
-	RST_LOW(); HAL_Delay(20);
-	RST_HIGH(); HAL_Delay(150);
-}
-
 void LCD_IO_Reset_Pin(bool high)
 {
 	if (high)
@@ -168,28 +161,4 @@ void LCD_IO_Fill_Color(uint16_t color, uint32_t nrOfPixels)
 		Bus_Write_Byte(color & 0xFF);
 	}
 	CS_HIGH();
-}
-
-// Test pentru toate valorile posibile: se trimite pe rand valoarea pe bus, urmand fie validata asemanarea
-uint16_t LCD_IO_Test_Data_Bus()
-{
-	uint16_t errors = 0;
-	for (uint16_t valoareTest = 0; valoareTest < 256; valoareTest++)
-	{
-		Bus_Write_Byte(valoareTest);
-		uint8_t readBack = 0;
-		for (int bit = 0; bit < 8; bit++)
-		{
-			if (HAL_GPIO_ReadPin(dataPorts[bit], dataPins[bit]) == GPIO_PIN_SET)
-			{
-				readBack |= (1 << bit);
-			}
-		}
-
-		if (readBack != valoareTest)
-		{
-			errors++;
-		}
-	}
-	return errors;
 }

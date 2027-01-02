@@ -1,5 +1,4 @@
-../Utils/Source/cardSD.c:77:16:Send_Command	24	static
-../Utils/Source/cardSD.c:204:19:Receive_Data_Block	16	static
-../Utils/Source/cardSD.c:110:12:SD_Init	32	static
-../Utils/Source/cardSD.c:245:12:SD_Read_Block	8	static
-../Utils/Source/cardSD.c:264:12:SD_Read_Blocks	24	static
+../Utils/Source/cardSD.c:76:16:Send_Command	24	static
+../Utils/Source/cardSD.c:203:19:Receive_Data_Block	16	static
+../Utils/Source/cardSD.c:109:12:SD_Init	32	static
+../Utils/Source/cardSD.c:263:12:SD_Read_Blocks	24	static

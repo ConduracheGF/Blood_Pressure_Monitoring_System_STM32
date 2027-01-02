@@ -1,5 +1,2 @@
-../Gfx/Source/bmp.c:118:13:BMP_Begin.part.0	11
-../Gfx/Source/bmp.c:109:6:BMP_Abort	2
-../Gfx/Source/bmp.c:118:13:BMP_Begin	3
-../Gfx/Source/bmp.c:173:13:BMP_Step	25
-../Gfx/Source/bmp.c:231:13:BMP_Draw_File	5
+../Gfx/Source/bmp.c:115:13:BMP_Begin	13
+../Gfx/Source/bmp.c:170:13:BMP_Step	24

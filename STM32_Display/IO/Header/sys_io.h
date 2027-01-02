@@ -18,7 +18,6 @@ typedef struct {
 
 extern volatile bool flagFor1ms;
 extern volatile bool flagFor10ms;
-extern volatile bool flagFor100ms;
 
 void SYS_IO_Init();
 uint32_t SYS_IO_Millis();

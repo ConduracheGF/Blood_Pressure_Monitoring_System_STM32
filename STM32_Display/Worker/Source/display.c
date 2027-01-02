@@ -1,11 +1,11 @@
 /*
- * app.c
+ * display.c
  *	LOGO -> PROJECT -> START -> MEASURE -> RESULTS -> MENU
  *  Created on: 19 Oct 2026
  *      Author: Condurache Gabriel
  */
 
-#include <Worker/Header/display.h>
+#include "Worker/Header/display.h"
 #include "main.h"
 #include "Worker/Header/vitals.h"
 #include "UI/Header/screens.h"

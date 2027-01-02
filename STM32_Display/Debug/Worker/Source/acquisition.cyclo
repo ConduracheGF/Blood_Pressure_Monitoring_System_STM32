@@ -1,5 +1,4 @@
-../Worker/Source/acquisition.c:16:6:Acquisition_Init	1
-../Worker/Source/acquisition.c:22:6:Acquisition_Start	1
-../Worker/Source/acquisition.c:34:6:Acquisition_Stop	1
-../Worker/Source/acquisition.c:46:6:Acquisition_Run	7
-../Worker/Source/acquisition.c:95:20:Acquisition_Get_State	1
+../Worker/Source/acquisition.c:14:6:Acquisition_Init	1
+../Worker/Source/acquisition.c:19:6:Acquisition_Start	1
+../Worker/Source/acquisition.c:29:6:Acquisition_Stop	1
+../Worker/Source/acquisition.c:39:6:Acquisition_Run	6

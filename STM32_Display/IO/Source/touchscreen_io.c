@@ -31,8 +31,8 @@ static const TouchPin_t yp = {LCD_CS_GPIO_Port, LCD_CS_Pin};
 static const TouchPin_t ym = {LCD_D1_GPIO_Port, LCD_D1_Pin};
 
 volatile TouchState_t touchState = TOUCH_STATE_IDLE;
-volatile uint16_t adcValX = 0, adcValY = 0, adcValZ = 0;
-volatile bool adcConversionDone = false;
+static volatile uint16_t adcValX = 0, adcValY = 0, adcValZ = 0;
+static volatile bool adcConversionDone = false;
 
 static void Pin_Output(const TouchPin_t *touch_pin, GPIO_PinState level)
 {

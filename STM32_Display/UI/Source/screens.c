@@ -16,8 +16,6 @@
 #include "Utils/Header/lcd.h"
 #include "IO/Header/sys_io.h"
 
-#define PRESSURE_TEXT_SCALE 4
-
 #if UI_DEBUG_ZONE
 #define DEBUG_ZONE(zone) GFX_Draw_Border((zone)->x, (zone)->y, (zone)->width, (zone)->height, 2, CULOARE_ROSU)
 #else

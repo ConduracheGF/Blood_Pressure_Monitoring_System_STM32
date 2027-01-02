@@ -12,7 +12,6 @@
 #include <stdbool.h>
 
 #define TOUCH_IO_ADC_MAX 4095
-#define TOUCH_STATE_DATA_READY_FLAG 7
 
 typedef enum {
 	TOUCH_STATE_IDLE,
